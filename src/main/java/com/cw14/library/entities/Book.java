@@ -68,6 +68,6 @@ public class Book {
     @ManyToMany(mappedBy = "books", fetch = FetchType.LAZY)
     private Set<Author> authors;
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     private Publisher publisher;
 }
