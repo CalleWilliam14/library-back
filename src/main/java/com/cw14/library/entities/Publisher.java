@@ -17,6 +17,7 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.OneToMany;
+import jakarta.persistence.PrePersist;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -35,7 +36,7 @@ public class Publisher {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(nullable = false, length = 100)
+    @Column(nullable = false, length = 120)
     private String name;
 
     private String address;
@@ -53,4 +54,9 @@ public class Publisher {
 
     @OneToMany(mappedBy = "publisher", fetch = FetchType.LAZY)
     private Set<Book> books;
+
+    @PrePersist
+    void onCreate() {
+        this.deleted = false;
+    }
 }

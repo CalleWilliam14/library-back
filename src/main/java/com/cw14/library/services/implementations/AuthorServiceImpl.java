@@ -5,6 +5,7 @@ import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import com.cw14.library.dtos.author.AuthorCreateDto;
 import com.cw14.library.dtos.author.AuthorDto;
 import com.cw14.library.entities.Author;
 import com.cw14.library.mappers.AuthorMapper;
@@ -26,9 +27,10 @@ public class AuthorServiceImpl implements AuthorService {
     }
 
     @Override
-    public AuthorDto add(AuthorDto authorDto) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'add'");
+    public AuthorDto add(AuthorCreateDto authorCreateDto) {
+        Author author = authorRepository.save(authorMapper.toEntity(authorCreateDto));
+
+        return authorMapper.toDto(author);
     }
 
     @Override
@@ -40,12 +42,6 @@ public class AuthorServiceImpl implements AuthorService {
     @Override
     public List<AuthorDto> getAll() {
         return getAuthors().stream().map(authorMapper::toDto).toList();
-    }
-
-    @Override
-    public AuthorDto update(Long id, AuthorDto authorDto) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'update'");
     }
 
     @Override

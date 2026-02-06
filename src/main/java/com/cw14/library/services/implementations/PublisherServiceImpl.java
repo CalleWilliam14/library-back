@@ -5,6 +5,7 @@ import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import com.cw14.library.dtos.publisher.PublisherCreateDto;
 import com.cw14.library.dtos.publisher.PublisherDto;
 import com.cw14.library.entities.Publisher;
 import com.cw14.library.mappers.PublisherMapper;
@@ -26,9 +27,10 @@ public class PublisherServiceImpl implements PublisherService {
     }
 
     @Override
-    public PublisherDto add(PublisherDto publisherDto) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'add'");
+    public PublisherDto add(PublisherCreateDto publisherCreateDto) {
+        Publisher publisher = publisherRepository.save(publisherMapper.toEntity(publisherCreateDto));
+
+        return publisherMapper.toDto(publisher);
     }
 
     @Override
@@ -40,12 +42,6 @@ public class PublisherServiceImpl implements PublisherService {
     @Override
     public List<PublisherDto> getAll() {
         return getPublishers().stream().map(publisherMapper::toDto).toList();
-    }
-
-    @Override
-    public PublisherDto update(Long id, PublisherDto publisherDto) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'update'");
     }
 
     @Override

@@ -26,12 +26,6 @@ public class BookServiceImpl implements BookService {
     }
 
     @Override
-    public BookDto add(BookDto bookDto) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'add'");
-    }
-
-    @Override
     public BookDetailDto get(Long id) {
         return bookMapper.toDetailDto(getBook(id));
     }
@@ -39,12 +33,6 @@ public class BookServiceImpl implements BookService {
     @Override
     public List<BookDto> getAll() {
         return getBooks().stream().map(bookMapper::toDto).toList();
-    }
-
-    @Override
-    public BookDto update(Long id, BookDto bookDto) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'update'");
     }
 
     @Override

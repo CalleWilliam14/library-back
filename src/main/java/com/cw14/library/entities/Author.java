@@ -19,6 +19,7 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.JoinTable;
 import jakarta.persistence.ManyToMany;
+import jakarta.persistence.PrePersist;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -58,4 +59,9 @@ public class Author {
         inverseJoinColumns = { @JoinColumn(name = "book_id") }
     )
     private Set<Book> books;
+
+    @PrePersist
+    void onCreate() {
+        this.deleted = false;
+    }
 }

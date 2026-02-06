@@ -19,6 +19,7 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.ManyToMany;
 import jakarta.persistence.ManyToOne;
+import jakarta.persistence.PrePersist;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -70,4 +71,9 @@ public class Book {
 
     @ManyToOne(fetch = FetchType.LAZY)
     private Publisher publisher;
+
+    @PrePersist
+    void onCreate() {
+        this.deleted = false;
+    }
 }
