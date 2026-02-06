@@ -8,6 +8,7 @@ import org.springframework.stereotype.Service;
 import com.cw14.library.dtos.book.BookDetailDto;
 import com.cw14.library.dtos.book.BookDto;
 import com.cw14.library.entities.Book;
+import com.cw14.library.exceptions.NotFoundException;
 import com.cw14.library.mappers.BookMapper;
 import com.cw14.library.repositories.BookRepository;
 import com.cw14.library.services.BookService;
@@ -46,7 +47,7 @@ public class BookServiceImpl implements BookService {
         Optional<Book> optional = bookRepository.findById(id);
 
         if (optional.isEmpty())
-            throw new RuntimeException("Book with ID " + id + " doesn't exists");
+            throw new NotFoundException("Book with ID " + id + " doesn't exists");
 
         return optional.get();
     }
@@ -59,6 +60,6 @@ public class BookServiceImpl implements BookService {
     @Override
     public void bookExists(Long id) {
         if (bookRepository.existsById(id))
-            throw new RuntimeException("Book with ID " + id + " doesn't exists");
+            throw new NotFoundException("Book with ID " + id + " doesn't exists");
     }
 }
